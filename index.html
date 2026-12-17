@@ -53,7 +53,9 @@
     .mark-panel { position: relative; min-height: 330px; display: flex; flex-direction: column; justify-content: center; align-items: center; border-left: 1px solid var(--line); isolation: isolate; }
     .mark-panel::before { content: "15.2"; position: absolute; right: 0; bottom: 0; z-index: -1; color: var(--line); font: 600 clamp(98px, 13vw, 150px)/.8 "IBM Plex Mono", monospace; letter-spacing: -.09em; }
     .mark-panel::after { content: "CURRENT RELEASE"; position: absolute; right: 4px; top: 18px; color: var(--fg3); font: 500 11px "IBM Plex Mono", monospace; letter-spacing: .12em; }
+    .dot-field { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .18; background-image: radial-gradient(circle, var(--ghost) .9px, transparent 1.3px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(ellipse at center, #000 18%, transparent 76%); mask-image: radial-gradient(ellipse at center, #000 18%, transparent 76%); }
     .mark { width: 88%; height: auto; overflow: visible; }
+    .mark-panel > .mark { position: relative; z-index: 1; }
     .hm { max-width: none; overflow: visible; }
     .hm .ring { opacity: 0; transform-box: fill-box; transform-origin: 50%; }
     .row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; border-top: 1px solid var(--line); padding: 48px 0; }
@@ -90,13 +92,15 @@
       .hm .gnode { animation: .8s linear 1.35s both hm-blink; }
       .hm .branch { animation: .8s cubic-bezier(.6,0,.2,1) 1.6s both hm-draw; }
       .hm .n3 { animation: .35s cubic-bezier(.3,1.6,.5,1) 2.35s both hm-pop; }
-      .hm .ring, .hero .current > .live::after { animation: 3.2s cubic-bezier(.2,.6,.3,1) 2.9s infinite hm-ring; }
+      .hm .ring, .hero .current > .live::after, .timeline .current > .dot.live::after { animation: 3.2s cubic-bezier(.2,.6,.3,1) 2.9s infinite hm-ring; }
+      .dot-field { animation: dot-field-drift 22s linear infinite; }
     }
     @keyframes hm-draw { 0% { stroke-dashoffset: 1px; } to { stroke-dashoffset: 0; } }
     @keyframes hm-pop { 0% { transform: scale(0); } to { transform: none; } }
     @keyframes hm-wipe { 0% { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
     @keyframes hm-blink { 0% { opacity: 0; } 20% { opacity: 1; } 40% { opacity: .25; } 60% { opacity: 1; } 80% { opacity: .25; } to { opacity: 1; } }
     @keyframes hm-ring { 0% { opacity: .6; transform: scale(1); } to { opacity: 0; transform: scale(2.8); } }
+    @keyframes dot-field-drift { to { background-position: 22px 22px; } }
     @media (max-width: 900px) {
       .topbar { flex-wrap: wrap; padding-block: 14px; }
       nav { order: 3; width: 100%; overflow-x: auto; padding-bottom: 4px; }
@@ -143,6 +147,7 @@
           </div>
         </div>
         <div class="mark-panel">
+          <div class="dot-field" aria-hidden="true"></div>
           <svg class="hm mark" viewBox="8 26 100 62" width="300" height="186" aria-hidden="true"><line class="rail" pathLength="1" x1="8" y1="36" x2="56" y2="36" stroke="var(--rail)" stroke-width="6"/><circle class="n1" cx="16" cy="36" r="6.5" fill="var(--rail)"/><circle class="n2" cx="56" cy="36" r="6.5" fill="var(--rail)"/><line class="ghost" x1="64" y1="36" x2="90" y2="36" stroke="var(--ghost)" stroke-width="6" stroke-dasharray="4 7"/><circle class="gnode" cx="98" cy="36" r="6" fill="none" stroke="var(--ghost)" stroke-width="3.5"/><path class="branch" pathLength="1" d="M56,36 L56,76 L86,76" fill="none" stroke="var(--branch)" stroke-width="6"/><circle class="ring" cx="94" cy="76" r="8.5" fill="none" stroke="var(--branch)" stroke-width="1"/><circle class="n3" cx="94" cy="76" r="8.5" fill="var(--branch)"/></svg>
         </div>
       </section>
